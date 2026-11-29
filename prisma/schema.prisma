@@ -16,6 +16,8 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   leads        Lead[]
+
+  @@map("next_users")
 }
 
 model Lead {
@@ -34,6 +36,8 @@ model Lead {
   owner       User?    @relation(fields: [ownerId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@map("next_leads")
 }
 
 model Client {
@@ -47,6 +51,8 @@ model Client {
   invoices  Invoice[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
+
+  @@map("next_clients")
 }
 
 model Project {
@@ -59,6 +65,8 @@ model Project {
   tasks       Task[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@map("next_projects")
 }
 
 model Task {
@@ -70,18 +78,22 @@ model Task {
   project   Project? @relation(fields: [projectId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("next_tasks")
 }
 
 model Invoice {
-  id        String   @id @default(cuid())
-  number    String   @unique
-  amount    Float    @default(0)
-  status    String   @default("unpaid")
+  id        String    @id @default(cuid())
+  number    String    @unique
+  amount    Float     @default(0)
+  status    String    @default("unpaid")
   dueDate   DateTime?
   clientId  String?
-  client    Client?  @relation(fields: [clientId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  client    Client?   @relation(fields: [clientId], references: [id])
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("next_invoices")
 }
 
 model ApiKey {
@@ -90,12 +102,16 @@ model ApiKey {
   key       String   @unique
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
+
+  @@map("next_api_keys")
 }
 
 model Setting {
   key       String   @id
   value     String   @db.Text
   updatedAt DateTime @updatedAt
+
+  @@map("next_settings")
 }
 
 model Estimate {
@@ -107,6 +123,8 @@ model Estimate {
   clientId  String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("next_estimates")
 }
 
 model Proposal {
@@ -117,6 +135,8 @@ model Proposal {
   clientId  String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("next_proposals")
 }
 
 model Contract {
@@ -127,6 +147,8 @@ model Contract {
   clientId  String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("next_contracts")
 }
 
 model Payment {
@@ -136,6 +158,8 @@ model Payment {
   method    String   @default("bank_transfer")
   invoiceId String?
   createdAt DateTime @default(now())
+
+  @@map("next_payments")
 }
 
 model Expense {
@@ -145,6 +169,8 @@ model Expense {
   amount    Float    @default(0)
   vendorId  String?
   createdAt DateTime @default(now())
+
+  @@map("next_expenses")
 }
 
 model Vendor {
@@ -153,6 +179,8 @@ model Vendor {
   email     String?
   phone     String?
   createdAt DateTime @default(now())
+
+  @@map("next_vendors")
 }
 
 model Ticket {
@@ -163,4 +191,6 @@ model Ticket {
   status    String   @default("open")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("next_tickets")
 }

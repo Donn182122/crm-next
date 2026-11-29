@@ -22,10 +22,12 @@ export function QuickCreateForm({
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setError("");
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -35,11 +37,16 @@ export function QuickCreateForm({
     if (res.ok) {
       setValues({});
       router.refresh();
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Failed to save record.");
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-xl border bg-white p-4 shadow-sm flex flex-wrap gap-2">
+    <form onSubmit={handleSubmit} className="rounded-xl border bg-white p-4 shadow-sm space-y-2">
+      {error && <div className="text-xs text-red-600 font-medium">{error}</div>}
+      <div className="flex flex-wrap gap-2">
       {fields.map((f) => (
         <input
           key={f.name}
@@ -58,6 +65,7 @@ export function QuickCreateForm({
       >
         {loading ? "Saving..." : buttonLabel}
       </button>
+      </div>
     </form>
   );
 }
