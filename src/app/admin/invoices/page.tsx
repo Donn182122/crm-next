@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { QuickCreateForm } from "@/components/QuickCreateForm";
 
 export default async function AdminInvoicesPage() {
   let invoices: Array<{
@@ -21,6 +22,14 @@ export default async function AdminInvoicesPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-900">Invoices</h1>
+      <QuickCreateForm
+        endpoint="/api/invoices"
+        buttonLabel="Add Invoice"
+        fields={[
+          { name: "number", placeholder: "Invoice # (e.g. INV-001)", required: true },
+          { name: "amount", placeholder: "Amount", type: "number" },
+        ]}
+      />
       <div className="rounded-xl border bg-white p-6 shadow-sm">
         {invoices.length === 0 ? (
           <p className="text-sm text-slate-500">No invoices yet.</p>

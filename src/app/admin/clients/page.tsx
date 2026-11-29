@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { QuickCreateForm } from "@/components/QuickCreateForm";
 
 export default async function AdminClientsPage() {
   let clients: Array<{
@@ -19,6 +20,16 @@ export default async function AdminClientsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-900">Clients</h1>
+      <QuickCreateForm
+        endpoint="/api/clients"
+        buttonLabel="Add Client"
+        fields={[
+          { name: "name", placeholder: "Client Name", required: true },
+          { name: "company", placeholder: "Company" },
+          { name: "email", placeholder: "Email", type: "email" },
+          { name: "phone", placeholder: "Phone" },
+        ]}
+      />
       <div className="rounded-xl border bg-white p-6 shadow-sm">
         {clients.length === 0 ? (
           <p className="text-sm text-slate-500">No clients yet.</p>

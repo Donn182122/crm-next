@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { QuickCreateForm } from "@/components/QuickCreateForm";
 
 export default async function AdminProjectsPage() {
   let projects: Array<{
@@ -20,6 +21,14 @@ export default async function AdminProjectsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-900">Projects</h1>
+      <QuickCreateForm
+        endpoint="/api/projects"
+        buttonLabel="Add Project"
+        fields={[
+          { name: "name", placeholder: "Project Name", required: true },
+          { name: "description", placeholder: "Description" },
+        ]}
+      />
       <div className="rounded-xl border bg-white p-6 shadow-sm">
         {projects.length === 0 ? (
           <p className="text-sm text-slate-500">No projects yet.</p>
