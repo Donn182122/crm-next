@@ -11,7 +11,7 @@ import {
   Settings,
 } from "lucide-react";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
