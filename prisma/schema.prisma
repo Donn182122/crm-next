@@ -20,20 +20,68 @@ model User {
 
 model Lead {
   id          String   @id @default(cuid())
-  type        String   @default("individual") // "individual" | "company"
+  type        String   @default("individual")
   companyName String?
   firstName   String?
   lastName    String?
   email       String?
   phone       String?
   website     String?
-  notes       String?
+  notes       String?  @db.Text
   source      String   @default("website")
   status      String   @default("new")
   ownerId     String?
   owner       User?    @relation(fields: [ownerId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model Client {
+  id        String    @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  company   String?
+  status    String    @default("active")
+  projects  Project[]
+  invoices  Invoice[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?  @db.Text
+  status      String   @default("in_progress")
+  clientId    String?
+  client      Client?  @relation(fields: [clientId], references: [id])
+  tasks       Task[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  status    String   @default("todo")
+  priority  String   @default("medium")
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Invoice {
+  id        String   @id @default(cuid())
+  number    String   @unique
+  amount    Float    @default(0)
+  status    String   @default("unpaid")
+  dueDate   DateTime?
+  clientId  String?
+  client    Client?  @relation(fields: [clientId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model ApiKey {
@@ -46,6 +94,6 @@ model ApiKey {
 
 model Setting {
   key       String   @id
-  value     String
+  value     String   @db.Text
   updatedAt DateTime @updatedAt
 }

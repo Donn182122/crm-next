@@ -13,8 +13,17 @@ export default async function AdminDashboardPage() {
     status: string;
   }> = [];
 
+  let clientCount = 0;
+  let projectCount = 0;
+  let invoiceCount = 0;
+
   try {
-    leads = await prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 10 });
+    [leads, clientCount, projectCount, invoiceCount] = await Promise.all([
+      prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 10 }),
+      prisma.client.count(),
+      prisma.project.count({ where: { status: "in_progress" } }),
+      prisma.invoice.count({ where: { status: "unpaid" } }),
+    ]);
   } catch {
     // Database not connected yet
   }
@@ -38,15 +47,15 @@ export default async function AdminDashboardPage() {
         </div>
         <div className="rounded-xl border bg-white p-5 shadow-sm">
           <div className="text-sm text-slate-500">Clients</div>
-          <div className="text-2xl font-bold mt-1">0</div>
+          <div className="text-2xl font-bold mt-1">{clientCount}</div>
         </div>
         <div className="rounded-xl border bg-white p-5 shadow-sm">
           <div className="text-sm text-slate-500">Active Projects</div>
-          <div className="text-2xl font-bold mt-1">0</div>
+          <div className="text-2xl font-bold mt-1">{projectCount}</div>
         </div>
         <div className="rounded-xl border bg-white p-5 shadow-sm">
           <div className="text-sm text-slate-500">Pending Invoices</div>
-          <div className="text-2xl font-bold mt-1">0</div>
+          <div className="text-2xl font-bold mt-1">{invoiceCount}</div>
         </div>
       </div>
 

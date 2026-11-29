@@ -1,0 +1,54 @@
+import { prisma } from "@/lib/prisma";
+
+export default async function AdminClientsPage() {
+  let clients: Array<{
+    id: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    company: string | null;
+    status: string;
+  }> = [];
+
+  try {
+    clients = await prisma.client.findMany({ orderBy: { createdAt: "desc" } });
+  } catch {
+    // Database not connected yet
+  }
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-slate-900">Clients</h1>
+      <div className="rounded-xl border bg-white p-6 shadow-sm">
+        {clients.length === 0 ? (
+          <p className="text-sm text-slate-500">No clients yet.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="border-b text-slate-500">
+                <tr>
+                  <th className="py-2">Name</th>
+                  <th className="py-2">Company</th>
+                  <th className="py-2">Email</th>
+                  <th className="py-2">Phone</th>
+                  <th className="py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {clients.map((c) => (
+                  <tr key={c.id}>
+                    <td className="py-2 font-medium">{c.name}</td>
+                    <td className="py-2">{c.company ?? "-"}</td>
+                    <td className="py-2">{c.email ?? "-"}</td>
+                    <td className="py-2">{c.phone ?? "-"}</td>
+                    <td className="py-2">{c.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
