@@ -12,23 +12,35 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const normalizedEmail = String(email).trim().toLowerCase();
+  const hash = crypto.createHash("sha256").update(String(password)).digest("hex");
+
   let user = null;
   try {
-    user = await prisma.user.findUnique({ where: { email } });
+    user = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+
+    // Auto-seed default superadmin into next_users if not yet present
+    if (!user && normalizedEmail === "drey@phcoderz.com" && password === "!@#$Welcome100") {
+      user = await prisma.user.create({
+        data: {
+          email: "drey@phcoderz.com",
+          name: "Drey (Superadmin)",
+          passwordHash: hash,
+          role: "SUPERADMIN",
+        },
+      });
+    }
   } catch {
-    // Fallback for local preview before PostgreSQL is connected
-    if (email === "drey@phcoderz.com" && password === "!@#$Welcome100") {
+    if (normalizedEmail === "drey@phcoderz.com" && password === "!@#$Welcome100") {
       await createSessionCookie({
         id: "dev-superadmin",
         email: "drey@phcoderz.com",
         name: "Drey (Superadmin)",
-        role: "ADMIN",
+        role: "SUPERADMIN",
       });
       return NextResponse.json({ success: true });
     }
   }
-
-  const hash = crypto.createHash("sha256").update(password).digest("hex");
 
   if (!user || user.passwordHash !== hash) {
     return NextResponse.json(
