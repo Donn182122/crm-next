@@ -28,6 +28,8 @@ const navItems = [
   { href: "/admin/expenses", label: "Expenses", icon: FileText },
   { href: "/admin/vendors", label: "Vendors", icon: Users },
   { href: "/admin/reports", label: "Reports", icon: LayoutDashboard },
+  { href: "/admin/support", label: "Support", icon: CheckSquare },
+  { href: "/admin/team", label: "Team", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 

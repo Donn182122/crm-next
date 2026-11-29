@@ -154,3 +154,13 @@ model Vendor {
   phone     String?
   createdAt DateTime @default(now())
 }
+
+model Ticket {
+  id        String   @id @default(cuid())
+  subject   String
+  message   String?  @db.Text
+  priority  String   @default("medium")
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
