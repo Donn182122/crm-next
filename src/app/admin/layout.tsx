@@ -24,6 +24,10 @@ const navItems = [
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/admin/invoices", label: "Invoices", icon: FileText },
+  { href: "/admin/payments", label: "Payments", icon: FileText },
+  { href: "/admin/expenses", label: "Expenses", icon: FileText },
+  { href: "/admin/vendors", label: "Vendors", icon: Users },
+  { href: "/admin/reports", label: "Reports", icon: LayoutDashboard },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
