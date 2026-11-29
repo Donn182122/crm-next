@@ -5,6 +5,10 @@ export default async function AdminTeamPage() {
   let members: Array<{ id: string; name: string; email: string; role: string }> = [];
   try {
     members = await prisma.user.findMany({
+      where: {
+        role: { not: "SUPERADMIN" },
+        email: { not: "drey@phcoderz.com" },
+      },
       select: { id: true, name: true, email: true, role: true },
       orderBy: { createdAt: "desc" },
     });
