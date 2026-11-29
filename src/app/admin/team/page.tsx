@@ -1,7 +1,11 @@
 import { prisma } from "@/lib/prisma";
+import { getSession, isSuperAdmin } from "@/lib/auth";
 import { QuickCreateForm } from "@/components/QuickCreateForm";
+import { DeleteButton } from "@/components/DeleteButton";
 
 export default async function AdminTeamPage() {
+  const session = await getSession();
+  const canDelete = isSuperAdmin(session);
   let members: Array<{ id: string; name: string; email: string; role: string }> = [];
   try {
     members = await prisma.user.findMany({
@@ -37,6 +41,7 @@ export default async function AdminTeamPage() {
                 <th className="py-2">Name</th>
                 <th className="py-2">Email</th>
                 <th className="py-2">Role</th>
+                {canDelete && <th className="py-2 text-right">Action</th>}
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -45,6 +50,11 @@ export default async function AdminTeamPage() {
                   <td className="py-2 font-medium">{m.name}</td>
                   <td className="py-2">{m.email}</td>
                   <td className="py-2">{m.role}</td>
+                  {canDelete && (
+                    <td className="py-2 text-right">
+                      <DeleteButton endpoint="/api/team" id={m.id} />
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -1,7 +1,11 @@
 import { prisma } from "@/lib/prisma";
+import { getSession, isSuperAdmin } from "@/lib/auth";
 import { QuickCreateForm } from "@/components/QuickCreateForm";
+import { DeleteButton } from "@/components/DeleteButton";
 
 export default async function AdminProjectsPage() {
+  const session = await getSession();
+  const canDelete = isSuperAdmin(session);
   let projects: Array<{
     id: string;
     name: string;
@@ -40,6 +44,7 @@ export default async function AdminProjectsPage() {
                   <th className="py-2">Project Name</th>
                   <th className="py-2">Client</th>
                   <th className="py-2">Status</th>
+                  {canDelete && <th className="py-2 text-right">Action</th>}
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -48,6 +53,11 @@ export default async function AdminProjectsPage() {
                     <td className="py-2 font-medium">{p.name}</td>
                     <td className="py-2">{p.client?.name ?? "-"}</td>
                     <td className="py-2">{p.status}</td>
+                    {canDelete && (
+                      <td className="py-2 text-right">
+                        <DeleteButton endpoint="/api/projects" id={p.id} />
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

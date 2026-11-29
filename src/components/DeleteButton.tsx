@@ -14,7 +14,12 @@ export function DeleteButton({ endpoint, id }: { endpoint: string; id: string })
       method: "DELETE",
     });
     setLoading(false);
-    if (res.ok) router.refresh();
+    if (res.ok) {
+      router.refresh();
+    } else {
+      const data = await res.json().catch(() => ({}));
+      alert(data?.message || "Failed to delete record.");
+    }
   }
 
   return (

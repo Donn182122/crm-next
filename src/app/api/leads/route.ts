@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { createSuperAdminDeleteHandler } from "@/lib/delete-handler";
 
 export async function POST(req: NextRequest) {
   const apiKey = req.headers.get("x-api-key") ?? "";
@@ -58,3 +59,7 @@ export async function POST(req: NextRequest) {
     { status: 201 }
   );
 }
+
+export const DELETE = createSuperAdminDeleteHandler((id) =>
+  prisma.lead.delete({ where: { id } })
+);

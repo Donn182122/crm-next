@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import { getSession, isSuperAdmin } from "@/lib/auth";
+import { DeleteButton } from "@/components/DeleteButton";
 
 export default async function AdminLeadsPage() {
+  const session = await getSession();
+  const canDelete = isSuperAdmin(session);
   let leads: Array<{
     id: string;
     companyName: string | null;
@@ -34,6 +38,7 @@ export default async function AdminLeadsPage() {
                   <th className="py-2">Phone</th>
                   <th className="py-2">Source</th>
                   <th className="py-2">Status</th>
+                  {canDelete && <th className="py-2 text-right">Action</th>}
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -46,6 +51,11 @@ export default async function AdminLeadsPage() {
                     <td className="py-2">{lead.phone ?? "-"}</td>
                     <td className="py-2">{lead.source}</td>
                     <td className="py-2">{lead.status}</td>
+                    {canDelete && (
+                      <td className="py-2 text-right">
+                        <DeleteButton endpoint="/api/leads" id={lead.id} />
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

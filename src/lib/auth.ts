@@ -42,6 +42,10 @@ export async function getSession(): Promise<SessionUser | null> {
   }
 }
 
+export function isSuperAdmin(session: SessionUser | null | undefined): boolean {
+  return String(session?.role ?? "").toUpperCase() === "SUPERADMIN";
+}
+
 export async function clearSession(): Promise<void> {
   const store = await cookies();
   store.delete(COOKIE_NAME);

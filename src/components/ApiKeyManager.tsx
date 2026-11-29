@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { DeleteButton } from "@/components/DeleteButton";
 
 interface ApiKeyItem {
   id: string;
@@ -10,7 +11,13 @@ interface ApiKeyItem {
   active: boolean;
 }
 
-export function ApiKeyManager({ initialKeys }: { initialKeys: ApiKeyItem[] }) {
+export function ApiKeyManager({
+  initialKeys,
+  canDelete = false,
+}: {
+  initialKeys: ApiKeyItem[];
+  canDelete?: boolean;
+}) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -65,13 +72,16 @@ export function ApiKeyManager({ initialKeys }: { initialKeys: ApiKeyItem[] }) {
                 <div className="font-medium">{item.name}</div>
                 <code className="text-xs text-slate-600">{item.key}</code>
               </div>
-              <button
-                type="button"
-                onClick={() => navigator.clipboard?.writeText(item.key)}
-                className="rounded border px-2.5 py-1 text-xs hover:bg-slate-50"
-              >
-                Copy
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(item.key)}
+                  className="rounded border px-2.5 py-1 text-xs hover:bg-slate-50"
+                >
+                  Copy
+                </button>
+                {canDelete && <DeleteButton endpoint="/api/keys" id={item.id} />}
+              </div>
             </div>
           ))}
         </div>

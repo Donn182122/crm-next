@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { createSuperAdminDeleteHandler } from "@/lib/delete-handler";
 
 export async function POST(req: NextRequest) {
   const session = await getSession();
@@ -21,3 +22,7 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ success: true, expense }, { status: 201 });
 }
+
+export const DELETE = createSuperAdminDeleteHandler((id) =>
+  prisma.expense.delete({ where: { id } })
+);
