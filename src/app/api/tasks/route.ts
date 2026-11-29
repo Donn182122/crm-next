@@ -21,3 +21,14 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ success: true, task }, { status: 201 });
 }
+
+export async function DELETE(req: NextRequest) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+
+  const id = req.nextUrl.searchParams.get("id");
+  if (!id) return NextResponse.json({ message: "Missing id" }, { status: 400 });
+
+  await prisma.task.delete({ where: { id } });
+  return NextResponse.json({ success: true });
+}
