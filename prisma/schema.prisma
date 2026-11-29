@@ -97,3 +97,34 @@ model Setting {
   value     String   @db.Text
   updatedAt DateTime @updatedAt
 }
+
+model Estimate {
+  id        String   @id @default(cuid())
+  number    String   @unique
+  title     String
+  amount    Float    @default(0)
+  status    String   @default("draft")
+  clientId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Proposal {
+  id        String   @id @default(cuid())
+  title     String
+  amount    Float    @default(0)
+  status    String   @default("draft")
+  clientId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Contract {
+  id        String   @id @default(cuid())
+  title     String
+  value     Float    @default(0)
+  status    String   @default("draft")
+  clientId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

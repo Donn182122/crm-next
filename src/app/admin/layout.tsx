@@ -16,7 +16,11 @@ export const instant = false;
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/leads", label: "Leads", icon: UserPlus },
+  { href: "/admin/pipeline", label: "Pipeline", icon: FolderKanban },
   { href: "/admin/clients", label: "Clients", icon: Users },
+  { href: "/admin/estimates", label: "Estimates", icon: FileText },
+  { href: "/admin/proposals", label: "Proposals", icon: FileText },
+  { href: "/admin/contracts", label: "Contracts", icon: FileText },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/admin/invoices", label: "Invoices", icon: FileText },
