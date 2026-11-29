@@ -3,5 +3,8 @@ import { clearSession } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   await clearSession();
-  return NextResponse.redirect(new URL("/login", req.url), 303);
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const proto = req.headers.get("x-forwarded-proto") || "https";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || (host ? `${proto}://${host}` : req.url);
+  return NextResponse.redirect(new URL("/login", baseUrl), 303);
 }
