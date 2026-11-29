@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { ApiKeyManager } from "@/components/ApiKeyManager";
 
 export default async function AdminDashboardPage() {
   let leads: Array<{
@@ -12,42 +12,51 @@ export default async function AdminDashboardPage() {
     source: string;
     status: string;
   }> = [];
-  let apiKeys: Array<{ id: string; name: string; key: string; active: boolean }> = [];
 
   try {
-    [leads, apiKeys] = await Promise.all([
-      prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
-      prisma.apiKey.findMany({ orderBy: { createdAt: "desc" } }),
-    ]);
+    leads = await prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 10 });
   } catch {
-    // PostgreSQL not connected yet
+    // Database not connected yet
   }
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+        <Link
+          href="/admin/settings"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+        >
+          Website API Settings
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-xl border bg-white p-5 shadow-sm">
           <div className="text-sm text-slate-500">Total Leads</div>
           <div className="text-2xl font-bold mt-1">{leads.length}</div>
         </div>
         <div className="rounded-xl border bg-white p-5 shadow-sm">
-          <div className="text-sm text-slate-500">Active API Keys</div>
-          <div className="text-2xl font-bold mt-1">
-            {apiKeys.filter((k) => k.active).length}
-          </div>
+          <div className="text-sm text-slate-500">Clients</div>
+          <div className="text-2xl font-bold mt-1">0</div>
         </div>
         <div className="rounded-xl border bg-white p-5 shadow-sm">
-          <div className="text-sm text-slate-500">Lead Capture Endpoint</div>
-          <code className="text-xs bg-slate-100 px-2 py-1 rounded mt-2 block">
-            POST /api/leads
-          </code>
+          <div className="text-sm text-slate-500">Active Projects</div>
+          <div className="text-2xl font-bold mt-1">0</div>
+        </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <div className="text-sm text-slate-500">Pending Invoices</div>
+          <div className="text-2xl font-bold mt-1">0</div>
         </div>
       </div>
 
-      <ApiKeyManager initialKeys={apiKeys} />
-
       <div className="rounded-xl border bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold mb-4">Recent Website Inquiries</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold">Recent Website Inquiries</h2>
+          <Link href="/admin/leads" className="text-sm text-blue-600 hover:underline">
+            View all
+          </Link>
+        </div>
         {leads.length === 0 ? (
           <p className="text-sm text-slate-500">No leads yet.</p>
         ) : (
